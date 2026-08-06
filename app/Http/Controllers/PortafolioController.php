@@ -15,12 +15,12 @@ class PortafolioController extends Controller
      */
     public function index()
     {
-        return view('portafolio.index', [
-            'perfil' => Perfil::first(),
-            'proyectos' => Proyecto::orderBy('order')->get(),
-            'experiencias' => Experiencia::orderBy('order')->get(),
-            'skills' => Skill::orderBy('order')->get(),
-        ]);
+        $proyectos = Proyecto::orderBy('order')->get();
+        $experiencias = Experiencia::orderBy('fecha_inicio', 'desc')->get();
+        $skills = Skill::all();
+        $perfil = Perfil::first();
+
+        return view('portafolio.index', compact('proyectos', 'experiencias', 'skills', 'perfil'));
     }
 
     /**
